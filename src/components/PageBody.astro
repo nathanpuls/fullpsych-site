@@ -6,7 +6,7 @@ const { data, settings } = Astro.props;
 const template = data.template || 'standard';
 const classes: Record<string, string> = { home: 'home-hero', profile: 'profile-page page-width', approach: 'approach-page page-width prose', contact: 'contact-page page-width', 'articles-index': 'articles-index page-width', standard: 'standard-page page-width prose' };
 ---
-<section class={classes[template] || classes.standard}>
+<section class={data.slug === "referrals" ? "referrals-page" : (classes[template] || classes.standard)}>
   {template === 'profile' ? <div class="profile-grid">
     <article class="prose" data-tina-field={tinaField(data, 'body')}><TinaMarkdown content={data.body} /></article>
     <figure class="profile-photo"><img src={data.image || settings.portrait} alt={`Portrait of ${settings.practitioner}`} data-tina-field={tinaField(data, 'image')} /></figure>
@@ -22,3 +22,22 @@ const classes: Record<string, string> = { home: 'home-hero', profile: 'profile-p
     {articles().length ? articles().map((article: any) => <article><p class="eyebrow">{readableDate(article.date)}</p><h2><a href={`/articles/${article.slug}/`}>{article.title}</a></h2>{article.description && <p>{article.description}</p>}</article>) : <p class="empty-state">Articles will appear here when they are published.</p>}
   </div>}
 </section>
+
+<style>
+.referrals-page{width:min(calc(100% - 40px),680px);margin-inline:auto;padding-block:clamp(32px,7vw,80px)}
+.referrals-page .prose{color:#475963;font-size:1rem;line-height:1.6}
+.referrals-page :global(h1){margin:0 0 6px;font-size:clamp(2.3rem,7vw,3.5rem);line-height:1.08;letter-spacing:-.055em;color:#192c39}
+.referrals-page :global(.prose > p){margin:0}
+.referrals-page :global(ul){list-style:none;margin:26px 0 0;padding:0;display:grid;gap:10px}
+.referrals-page :global(li){position:relative;min-height:74px;background:#eef5fa;border-radius:15px;padding:14px 50px 14px 18px}
+.referrals-page :global(li:hover){background:#e5eff8}
+.referrals-page :global(li > p){margin:0}
+.referrals-page :global(li > p + p){font-size:.87rem;color:#475963}
+.referrals-page :global(li a){font-weight:800;color:#192c39;text-decoration:none}
+.referrals-page :global(li a::after){content:"";position:absolute;inset:0;border-radius:15px}
+.referrals-page :global(li a:hover){text-decoration:underline}
+.referrals-page :global(li a:focus-visible){outline:none}
+.referrals-page :global(li:focus-within){outline:2px solid #245fac;outline-offset:3px}
+.referrals-page :global(li::after){content:"";position:absolute;top:50%;right:18px;width:18px;height:18px;transform:translateY(-50%);background:center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23245875' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14m-7-7 7 7-7 7'/%3E%3C/svg%3E");pointer-events:none}
+@media(max-width:440px){.referrals-page :global(li){padding:14px 44px 14px 14px}.referrals-page :global(li::after){right:14px}}
+</style>
